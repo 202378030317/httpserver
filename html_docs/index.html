@@ -1,0 +1,337 @@
+cat > html_docs/index.html << 'EOF'
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP服务器 - 运行成功</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .header .success {
+            font-size: 1.4rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .info-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .info-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            min-width: 120px;
+            color: #555;
+        }
+        
+        .info-value {
+            color: #222;
+        }
+        
+        .ip-address {
+            color: #d63031;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+        }
+        
+        .links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+        
+        .link-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .link-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .link-btn.secondary {
+            background: #48bb78;
+        }
+        
+        .link-btn.secondary:hover {
+            background: #38a169;
+        }
+        
+        .url-display {
+            background: #2d3748;
+            color: #81e6d9;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .log-entry {
+            background: #f1f2f6;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .links {
+                flex-direction: column;
+            }
+            
+            .info-item {
+                flex-direction: column;
+            }
+            
+            .info-label {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 服务器运行成功！</h1>
+            <p class="success">✅ HTTP服务器正在正常运行</p>
+        </div>
+        
+        <div class="content">
+            <div class="info-section">
+                <h2>📊 服务器信息</h2>
+                <div class="info-item">
+                    <span class="info-label">IP地址：</span>
+                    <span class="info-value ip-address" id="server-ip">192.168.91.1</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">端口：</span>
+                    <span class="info-value">8080</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">当前时间：</span>
+                    <span class="info-value" id="current-time">正在加载...</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">状态：</span>
+                    <span class="info-value" style="color: #48bb78; font-weight: bold;">正常运行中</span>
+                </div>
+            </div>
+            
+            <div class="note">
+                <strong>💡 重要提示：</strong> 请确保在IP地址和端口之间使用 <strong>冒号(:)</strong> 而不是点号(.)
+            </div>
+            
+            <h2>🔗 如何访问</h2>
+            <p>在浏览器地址栏输入：</p>
+            <div class="url-display" id="url-display">
+                http://192.168.91.1:8080/
+            </div>
+            
+            <div class="links">
+                <a href="http://192.168.91.1:8080/" class="link-btn" target="_blank">
+                    🌐 访问当前页面
+                </a>
+                <a href="http://192.168.91.1:8080/test.html" class="link-btn secondary" target="_blank">
+                    📄 测试页面
+                </a>
+                <button class="link-btn" onclick="copyUrl()" style="background: #ed8936;">
+                    📋 复制地址
+                </button>
+            </div>
+            
+            <h2>🧪 测试链接</h2>
+            <div class="links">
+                <a href="/test.html" class="link-btn">测试页面</a>
+                <a href="/nonexistent.html" class="link-btn secondary">404测试</a>
+                <a href="/images.html" class="link-btn">图片测试</a>
+            </div>
+            
+            <div class="info-section">
+                <h2>📝 服务器日志</h2>
+                <p>最近的访问记录：</p>
+                <div class="log-entry">
+                    192.168.91.1 - "GET /" - [时间戳]
+                </div>
+                <p>如果看到大量404错误，请确保已创建index.html文件。</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>HTTP服务器 | 端口: 8080 | 最后更新: <span id="update-time"></span></p>
+            <p>技术支持: 简单的C语言HTTP服务器实现</p>
+        </div>
+    </div>
+
+    <script>
+        // 更新时间显示
+        function updateTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            
+            document.getElementById('current-time').textContent = timeStr;
+            document.getElementById('update-time').textContent = timeStr;
+        }
+        
+        // 初始化时间
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // 获取实际IP地址
+        function getServerIP() {
+            // 从当前URL获取IP（如果可用）
+            const host = window.location.hostname;
+            if (host && host !== 'localhost' && host !== '127.0.0.1') {
+                document.getElementById('server-ip').textContent = host;
+                document.getElementById('url-display').textContent = 
+                    `http://${host}:8080/`;
+            }
+        }
+        
+        // 复制URL到剪贴板
+        function copyUrl() {
+            const url = document.getElementById('url-display').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('✅ 地址已复制到剪贴板:\n' + url);
+            }).catch(err => {
+                console.error('复制失败:', err);
+                alert('❌ 复制失败，请手动复制地址');
+            });
+        }
+        
+        // 页面加载完成后的操作
+        document.addEventListener('DOMContentLoaded', function() {
+            getServerIP();
+            updateTime();
+            
+            // 在控制台显示欢迎信息
+            console.log('🎉 HTTP服务器运行成功！');
+            console.log('📡 访问地址:', window.location.href);
+            console.log('🖥️  服务器IP: 192.168.91.1');
+            console.log('🚪 端口: 8080');
+            
+            // 添加键盘快捷键
+            document.addEventListener('keydown', function(e) {
+                // Ctrl+Alt+C 复制地址
+                if (e.ctrlKey && e.altKey && e.key === 'c') {
+                    copyUrl();
+                }
+                // F5 刷新
+                if (e.key === 'F5') {
+                    console.log('刷新页面...');
+                }
+            });
+        });
+        
+        // 显示浏览器信息
+        console.log('浏览器信息:', {
+            userAgent: navigator.userAgent,
+            language: navigator.language,
+            platform: navigator.platform
+        });
+    </script>
+</body>
+</html>
+EOF
